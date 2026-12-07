@@ -1,0 +1,105 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Model Bookings
+package "hotelhub.state" {
+interface BookingState <<see package diagram>>
+}
+package "hotelhub.model" {
+class DateRange <<see package diagram>>
+class Guest <<see package diagram>>
+class Money <<see package diagram>>
+class Room <<see package diagram>>
+}
+package "hotelhub.payment" {
+class PaymentReceipt <<see package diagram>>
+}
+package "hotelhub.pricing" {
+interface PriceCalculator <<see package diagram>>
+interface PricingPolicy <<see package diagram>>
+}
+package "hotelhub.model" {
+class Booking <<Context>> {
+- id: long
+- guest: Guest
+- room: Room
+- dates: DateRange
+- extras: List<String>
+- specialRequests: String
+- total: Money
+- pricingPolicy: String
+- state: BookingState
+- payment: PaymentReceipt
+- refunded: Money
+~ Booking(id, guest, room, dates, extras, requests, total, policy, state)
++ id(): long
++ status(): BookingStatus
++ state(): BookingState
++ total(): Money
++ moveTo(state): void
++ recordPayment(receipt): void
++ recordRefund(amount): void
+}
+class BookingBuilder <<Builder>> {
+- guest: Guest
+- room: Room
+- checkIn: LocalDate
+- checkOut: LocalDate
+- extraBed: boolean
+- airportPickup: boolean
+- lateCheckout: boolean
+- requests: String
++ guest(guest): BookingBuilder
++ room(room): BookingBuilder
++ dates(in, out): BookingBuilder
++ extraBed(value): BookingBuilder
++ airportPickup(value): BookingBuilder
++ lateCheckout(value): BookingBuilder
++ specialRequests(text): BookingBuilder
++ build(id, policy, initialState): Booking
+}
+enum BookingStatus {
+PENDING
+CONFIRMED
+CHECKED_IN
+CHECKED_OUT
+CANCELLED
+NO_SHOW
+}
+class HousekeepingTask {
+- bookingId: long
+- roomNumber: int
+- completed: boolean
++ HousekeepingTask(bookingId, roomNumber)
++ bookingId(): long
++ roomNumber(): int
++ completed(): boolean
++ complete(): void
+}
+}
+BookingBuilder ..> Booking : builds
+Booking "0..*" --> "1" Guest : guest
+Booking "0..*" --> "1" Room : room
+Booking "1" *--> "1" DateRange : dates
+Booking "0..*" o--> "1..2" Money : total / refunded
+Booking "0..*" --> "1" BookingState : state
+Booking "1" o--> "0..1" PaymentReceipt : payment
+Booking ..> BookingStatus : status()
+BookingBuilder ..> PricingPolicy : applies
+BookingBuilder ..> PriceCalculator : decorates
+HousekeepingTask ..> Booking : bookingId reference
+@enduml

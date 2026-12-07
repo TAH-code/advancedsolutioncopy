@@ -1,0 +1,56 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Repository
+package "hotelhub.model" {
+class Booking <<see package diagram>>
+class Room <<see package diagram>>
+}
+package "hotelhub.repository" {
+interface RoomRepository {
++ add(room: Room): void
++ find(number: int): Room
++ all(): List<Room>
+}
+class InMemoryRoomRepository {
+- rooms: Map<Integer, Room>
++ add(room): void
++ find(number): Room
++ all(): List<Room>
+}
+interface BookingRepository {
++ nextId(): long
++ add(booking: Booking): void
++ find(id: long): Booking
++ remove(id: long): void
++ all(): List<Booking>
+}
+class InMemoryBookingRepository {
+- bookings: Map<Long, Booking>
+- sequence: long
++ nextId(): long
++ add(booking): void
++ find(id): Booking
++ remove(id): void
++ all(): List<Booking>
+}
+}
+RoomRepository <|.. InMemoryRoomRepository
+BookingRepository <|.. InMemoryBookingRepository
+InMemoryRoomRepository "1" o--> "0..*" Room : rooms
+InMemoryBookingRepository "1" o--> "0..*" Booking : bookings
+@enduml

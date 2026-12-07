@@ -1,0 +1,73 @@
+HotelHub - hotel booking console
+Today: 2026-03-10 | Data is kept in memory only.
+
+1 Receptionist | 2 Housekeeping | 3 Manager | 4 Run acceptance scenarios | 0 Exit
+Role: 
+Receptionist: 1 Rooms | 2 Bookings | 3 Create | 4 Pay | 5 Check in | 6 Check out | 7 Cancel | 8 No-show | 9 Undo | 10 Redo | 11 Booking details | 0 Back
+Action: Guest name: Email: Phone (blank for none): Membership REGULAR / SILVER / GOLD: Room number: Check-in YYYY-MM-DD: Check-out YYYY-MM-DD: Extra bed? y/n: Airport pickup? y/n: Late checkout? y/n: Special requests (optional): [EMAIL] ahmad@mail.com | Booking #1 | CREATE | PENDING
+[AUDIT] 2026-03-10T00:00:00Z | Booking #1 CREATE null -> PENDING
+[AUDIT] 2026-03-10T00:00:00Z | EXECUTE Create booking
+#1 | Ahmad | room 101 | 2026-03-10 to 2026-03-13 | PENDING | USD 174.00
+Email: ahmad@mail.com | Membership: REGULAR
+Nights: 3 | Extras: []
+Special requests: Window please | Pricing: Standard
+Paid through: Unpaid | Refunded: 0.00
+
+Receptionist: 1 Rooms | 2 Bookings | 3 Create | 4 Pay | 5 Check in | 6 Check out | 7 Cancel | 8 No-show | 9 Undo | 10 Redo | 11 Booking details | 0 Back
+Action: Booking ID: [PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com | Booking #1 | PAY | CONFIRMED
+[AUDIT] 2026-03-10T00:00:00Z | Booking #1 PAY PENDING -> CONFIRMED
+
+Receptionist: 1 Rooms | 2 Bookings | 3 Create | 4 Pay | 5 Check in | 6 Check out | 7 Cancel | 8 No-show | 9 Undo | 10 Redo | 11 Booking details | 0 Back
+Action: Booking ID: [EMAIL] ahmad@mail.com | Booking #1 | CHECK_IN | CHECKED_IN
+[AUDIT] 2026-03-10T00:00:00Z | Booking #1 CHECK_IN CONFIRMED -> CHECKED_IN
+[AUDIT] 2026-03-10T00:00:00Z | EXECUTE CheckIn #1
+
+Receptionist: 1 Rooms | 2 Bookings | 3 Create | 4 Pay | 5 Check in | 6 Check out | 7 Cancel | 8 No-show | 9 Undo | 10 Redo | 11 Booking details | 0 Back
+Action: Booking ID: [EMAIL] ahmad@mail.com | Booking #1 | CHECK_OUT | CHECKED_OUT
+[AUDIT] 2026-03-10T00:00:00Z | Booking #1 CHECK_OUT CHECKED_IN -> CHECKED_OUT
+[AUDIT] 2026-03-10T00:00:00Z | EXECUTE CheckOut #1
+
+Receptionist: 1 Rooms | 2 Bookings | 3 Create | 4 Pay | 5 Check in | 6 Check out | 7 Cancel | 8 No-show | 9 Undo | 10 Redo | 11 Booking details | 0 Back
+Action: [EMAIL] ahmad@mail.com | Booking #1 | UNDO_CHECK_OUT | CHECKED_IN
+[AUDIT] 2026-03-10T00:00:00Z | Booking #1 UNDO_CHECK_OUT CHECKED_OUT -> CHECKED_IN
+[AUDIT] 2026-03-10T00:00:00Z | UNDO CheckOut #1
+
+Receptionist: 1 Rooms | 2 Bookings | 3 Create | 4 Pay | 5 Check in | 6 Check out | 7 Cancel | 8 No-show | 9 Undo | 10 Redo | 11 Booking details | 0 Back
+Action: [EMAIL] ahmad@mail.com | Booking #1 | CHECK_OUT | CHECKED_OUT
+[AUDIT] 2026-03-10T00:00:00Z | Booking #1 CHECK_OUT CHECKED_IN -> CHECKED_OUT
+[AUDIT] 2026-03-10T00:00:00Z | REDO CheckOut #1
+
+Receptionist: 1 Rooms | 2 Bookings | 3 Create | 4 Pay | 5 Check in | 6 Check out | 7 Cancel | 8 No-show | 9 Undo | 10 Redo | 11 Booking details | 0 Back
+Action: 
+1 Receptionist | 2 Housekeeping | 3 Manager | 4 Run acceptance scenarios | 0 Exit
+Role: 
+Housekeeping: 1 Tasks | 2 Mark room cleaned | 3 Rooms | 0 Back
+Action: Booking #1 | room 101 | TO DO
+
+Housekeeping: 1 Tasks | 2 Mark room cleaned | 3 Rooms | 0 Back
+Action: Room number: [AUDIT] 2026-03-10T00:00:00Z | Housekeeping cleaned room 101
+
+Housekeeping: 1 Tasks | 2 Mark room cleaned | 3 Rooms | 0 Back
+Action: Booking #1 | room 101 | DONE
+
+Housekeeping: 1 Tasks | 2 Mark room cleaned | 3 Rooms | 0 Back
+Action: 
+1 Receptionist | 2 Housekeeping | 3 Manager | 4 Run acceptance scenarios | 0 Exit
+Role: 
+Manager: 1 Change pricing | 2 Change payment provider | 3 Monthly report | 4 Audit log | 5 Settings | 0 Back
+Action: Month YYYY-MM: HOTELHUB MONTHLY REPORT - 2026-03
+Booked room-nights: 3 / 248
+Occupancy rate: 1.21%
+Eligible booking totals: 174.00 USD
+Refunds: 0.00 USD
+Revenue: 174.00 USD
+Saved to reports/report-2026-03.txt
+
+Manager: 1 Change pricing | 2 Change payment provider | 3 Monthly report | 4 Audit log | 5 Settings | 0 Back
+Action: Today: 2026-03-10 | Pricing: Standard | Provider: PayFast
+
+Manager: 1 Change pricing | 2 Change payment provider | 3 Monthly report | 4 Audit log | 5 Settings | 0 Back
+Action: 
+1 Receptionist | 2 Housekeeping | 3 Manager | 4 Run acceptance scenarios | 0 Exit
+Role: Goodbye.

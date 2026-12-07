@@ -1,0 +1,71 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Service Support
+package "hotelhub.notification" {
+class AuditLog <<see package diagram>>
+interface BookingObserver <<see package diagram>>
+}
+package "hotelhub.model" {
+class HousekeepingTask <<see package diagram>>
+}
+package "hotelhub.payment" {
+interface PaymentGateway <<see package diagram>>
+class PaymentReceipt <<see package diagram>>
+}
+package "hotelhub.factory" {
+class RoomFactory <<see package diagram>>
+}
+package "hotelhub.repository" {
+interface RoomRepository <<see package diagram>>
+}
+package "hotelhub.service" {
+class RoomLoader {
+- factories: Map<String, RoomFactory>
+- rooms: RoomRepository
++ RoomLoader(factories, rooms)
++ load(path: Path): void
+}
+class PaymentService {
+- gateways: Map<String, PaymentGateway>
+- active: PaymentGateway
++ PaymentService(gateways, configuredProvider)
++ select(provider: String): void
++ activeName(): String
++ pay(booking): PaymentReceipt
++ refund(receipt, amount): void
+}
+class HousekeepingService <<ConcreteObserver>> {
+- rooms: RoomRepository
+- audit: AuditLog
+- tasks: Map<Long, HousekeepingTask>
++ HousekeepingService(rooms, audit)
++ onEvent(event): void
++ tasks(): List<HousekeepingTask>
++ hasOpenTask(bookingId): boolean
++ clean(roomNumber): void
+}
+}
+RoomLoader "1" --> "1..*" RoomFactory : registry
+RoomLoader "0..*" --> "1" RoomRepository : loads into
+PaymentService "1" --> "2" PaymentGateway : configured gateways
+PaymentService ..> PaymentReceipt : creates
+HousekeepingService "1" *--> "0..*" HousekeepingTask : tasks
+HousekeepingService "0..*" --> "1" RoomRepository : rooms
+HousekeepingService "0..*" --> "1" AuditLog : audit
+BookingObserver <|.. HousekeepingService
+@enduml

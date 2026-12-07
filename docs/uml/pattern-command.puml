@@ -1,0 +1,30 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+class CommandHistory <<Invoker>>
+interface Command
+class CreateBookingCommand
+class CheckInCommand
+class CheckOutCommand
+class CancelBookingCommand
+class BookingService <<Receiver>>
+CommandHistory o--> Command : two stacks
+Command <|.. CreateBookingCommand
+Command <|.. CheckInCommand
+Command <|.. CheckOutCommand
+Command <|.. CancelBookingCommand
+CheckOutCommand --> BookingService : execute / undo
+@enduml

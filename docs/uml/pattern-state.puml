@@ -1,0 +1,34 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+class Booking <<Context>>
+interface BookingState <<State>>
+abstract class BaseBookingState
+class PendingState
+class ConfirmedState
+class CheckedInState
+class CheckedOutState
+class CancelledState
+class NoShowState
+Booking --> BookingState
+BookingState <|.. BaseBookingState
+BaseBookingState <|-- PendingState
+BaseBookingState <|-- ConfirmedState
+BaseBookingState <|-- CheckedInState
+BaseBookingState <|-- CheckedOutState
+BaseBookingState <|-- CancelledState
+BaseBookingState <|-- NoShowState
+@enduml

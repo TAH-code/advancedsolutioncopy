@@ -1,0 +1,72 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Notification
+package "hotelhub.model" {
+class Booking <<see package diagram>>
+}
+package "hotelhub.service" {
+class HousekeepingService <<see package diagram>>
+}
+package "hotelhub.notification" {
+class BookingEvent <<Immutable record>> {
+- booking: Booking
+- before: BookingStatus
+- after: BookingStatus
+- action: String
++ BookingEvent(booking, before, after, action)
+}
+interface BookingObserver <<Observer>> {
++ onEvent(event: BookingEvent): void
+}
+class EventPublisher <<Subject>> {
+- observers: List<BookingObserver>
++ EventPublisher(observers)
++ publish(event): void
+}
+class EmailNotifier <<ConcreteObserver>> {
+- out: PrintStream
+- sent: List<String>
++ EmailNotifier(out)
++ onEvent(event): void
++ sent(): List<String>
+}
+class SmsNotifier <<ConcreteObserver>> {
+- out: PrintStream
+- sent: List<String>
++ SmsNotifier(out)
++ onEvent(event): void
++ sent(): List<String>
+}
+class AuditLog <<ConcreteObserver>> {
+- clock: Clock
+- out: PrintStream
+- entries: List<String>
++ AuditLog(clock, out)
++ record(message): void
++ onEvent(event): void
++ entries(): List<String>
+}
+}
+BookingObserver <|.. EmailNotifier
+BookingObserver <|.. SmsNotifier
+BookingObserver <|.. AuditLog
+BookingObserver <|.. HousekeepingService
+EventPublisher "1" o--> "0..*" BookingObserver : listeners
+BookingEvent "0..*" --> "1" Booking : booking
+EventPublisher ..> BookingEvent : publishes
+@enduml

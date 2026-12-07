@@ -1,0 +1,39 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Unchanged payment SDK
+package "java.lang" {
+class Exception <<see package diagram>>
+}
+package "com.thirdparty (unchanged SDK)" {
+class PayFastClient <<Adaptee>> {
+  + makeTxn(merchantKey: String, amountInCents: long, currencyIso: String): int
+  + reverseTxn(merchantKey: String, amountInCents: long): int
+}
+class GlobalPayGateway <<Adaptee>> {
+  - LIMIT: BigDecimal
+  + charge(apiToken, amount: BigDecimal, currency, reference): String
+  + refund(apiToken, transactionId, amount: BigDecimal): void
+}
+class "GlobalPayGateway.GlobalPayException" as GlobalPayException {
+  + GlobalPayException(msg: String)
+}
+}
+Exception <|-- GlobalPayException
+GlobalPayGateway ..> GlobalPayException : throws
+
+@enduml

@@ -1,0 +1,61 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Model Rooms
+
+package "hotelhub.model" {
+abstract class Room <<Product>> {
+- number: int
+- status: RoomStatus
+# Room(number, status)
++ number(): int
++ status(): RoomStatus
++ changeStatus(status): void
+{abstract} + type(): String
+{abstract} + charges(nights: long): BigDecimal
+}
+class SingleRoom <<ConcreteProduct>> {
++ SingleRoom(number, status)
++ type(): String
++ charges(nights): BigDecimal
+}
+class DoubleRoom <<ConcreteProduct>> {
++ DoubleRoom(number, status)
++ type(): String
++ charges(nights): BigDecimal
+}
+class SuiteRoom <<ConcreteProduct>> {
++ SuiteRoom(number, status)
++ type(): String
++ charges(nights): BigDecimal
+}
+enum RoomStatus {
+AVAILABLE
+OCCUPIED
+DIRTY
+MAINTENANCE
+- bookable: boolean
+- readyForCheckIn: boolean
++ isBookable(): boolean
++ isReadyForCheckIn(): boolean
+}
+}
+Room <|-- SingleRoom
+Room <|-- DoubleRoom
+Room <|-- SuiteRoom
+Room "0..*" --> "1" RoomStatus : status
+@enduml

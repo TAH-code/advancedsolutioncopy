@@ -1,0 +1,50 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Pricing Decorators
+
+package "hotelhub.pricing" {
+interface PriceCalculator <<Component>> {
++ calculate(room: Room, dates: DateRange): BigDecimal
+}
+class BasePriceCalculator <<ConcreteComponent>> {
++ calculate(room, dates): BigDecimal
+}
+abstract class ExtraDecorator <<Decorator>> {
+# wrapped: PriceCalculator
+# ExtraDecorator(wrapped)
+}
+class ExtraBed <<ConcreteDecorator>> {
++ ExtraBed(wrapped)
++ calculate(room, dates): BigDecimal
+}
+class AirportPickup <<ConcreteDecorator>> {
++ AirportPickup(wrapped)
++ calculate(room, dates): BigDecimal
+}
+class LateCheckout <<ConcreteDecorator>> {
++ LateCheckout(wrapped)
++ calculate(room, dates): BigDecimal
+}
+}
+PriceCalculator <|.. BasePriceCalculator
+PriceCalculator <|.. ExtraDecorator
+ExtraDecorator <|-- ExtraBed
+ExtraDecorator <|-- AirportPickup
+ExtraDecorator <|-- LateCheckout
+ExtraDecorator "0..*" o--> "1" PriceCalculator : wrapped
+@enduml

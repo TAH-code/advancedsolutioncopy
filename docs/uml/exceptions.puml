@@ -1,0 +1,50 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Exceptions
+package "java.lang" {
+class RuntimeException <<see package diagram>>
+}
+package "hotelhub.exception" {
+class HotelException {
++ HotelException(message: String)
+}
+class ValidationException {
++ ValidationException(message: String)
+}
+class RoomNotAvailableException {
++ RoomNotAvailableException(message: String)
+}
+class InvalidStateTransitionException {
++ InvalidStateTransitionException(message: String)
+}
+class PaymentException {
++ PaymentException(message: String)
+}
+class UndoNotAllowedException {
++ UndoNotAllowedException(message: String)
+}
+}
+RuntimeException <|-- HotelException
+HotelException <|-- ValidationException
+HotelException <|-- RoomNotAvailableException
+HotelException <|-- InvalidStateTransitionException
+HotelException <|-- PaymentException
+HotelException <|-- UndoNotAllowedException
+
+@enduml

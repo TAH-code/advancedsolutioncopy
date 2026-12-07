@@ -1,0 +1,101 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - package overview
+package hotelhub {
+class Main <<Composition root>>
+class HotelApplication
+}
+package model {
+class Booking
+class Room
+class Guest
+}
+package factory {
+abstract class RoomFactory
+}
+package pricing {
+interface PricingPolicy
+interface PriceCalculator
+interface RefundPolicy
+}
+package state {
+interface BookingState
+}
+package service {
+class BookingService
+class PaymentService
+class HousekeepingService
+class RoomLoader
+}
+package repository {
+interface BookingRepository
+interface RoomRepository
+}
+package payment {
+interface PaymentGateway
+}
+package notification {
+class EventPublisher
+interface BookingObserver
+}
+package command {
+interface Command
+class CommandHistory
+}
+package report {
+class ReportService
+}
+package ui {
+class ConsoleMenu
+class AcceptanceScenarios
+}
+package exception {
+class HotelException
+}
+package "com.thirdparty" {
+class PayFastClient
+class GlobalPayGateway
+}
+Main ..> HotelApplication : wires
+Main ..> RoomLoader
+ConsoleMenu --> HotelApplication
+ConsoleMenu --> CommandHistory
+CommandHistory o--> Command
+Command --> BookingService : receiver
+BookingService --> BookingRepository
+BookingService --> RoomRepository
+BookingService --> PricingPolicy
+BookingService --> RefundPolicy
+BookingService --> BookingState
+BookingService --> EventPublisher
+BookingService --> PaymentService
+BookingService ..> Booking
+Booking --> Guest
+Booking --> Room
+Booking --> BookingState
+PaymentService --> PaymentGateway
+RoomLoader --> RoomFactory
+RoomLoader --> RoomRepository
+EventPublisher o--> BookingObserver
+BookingObserver <|.. HousekeepingService
+ReportService --> BookingRepository
+ReportService --> RoomRepository
+PaymentGateway ..> PayFastClient : adapted by PayFastAdapter
+PaymentGateway ..> GlobalPayGateway : adapted by GlobalPayAdapter
+BookingService ..> HotelException : throws subclasses
+@enduml

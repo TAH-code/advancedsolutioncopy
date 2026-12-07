@@ -1,0 +1,64 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Payment
+package "com.thirdparty" {
+class GlobalPayGateway <<see package diagram>>
+class PayFastClient <<see package diagram>>
+}
+package "hotelhub.model" {
+class Money <<see package diagram>>
+}
+package "hotelhub.payment" {
+interface PaymentGateway <<Target>> {
++ charge(amount: Money, reference: String): String
++ refund(transactionId: String, amount: Money): void
++ name(): String
+}
+class PayFastAdapter <<Adapter>> {
+- client: PayFastClient
+- merchantKey: String
++ PayFastAdapter(client, merchantKey)
++ charge(amount, reference): String
++ refund(transactionId, amount): void
+- cents(amount): long
+- check(code: int): void
+}
+class GlobalPayAdapter <<Adapter>> {
+- client: GlobalPayGateway
+- apiToken: String
++ GlobalPayAdapter(client, apiToken)
++ charge(amount, reference): String
++ refund(transactionId, amount): void
+}
+class PaymentReceipt <<Immutable record>> {
+- transactionId: String
+- gateway: PaymentGateway
+- paid: Money
++ PaymentReceipt(transactionId, gateway, paid)
++ transactionId(): String
++ gateway(): PaymentGateway
++ paid(): Money
+}
+}
+PaymentGateway <|.. PayFastAdapter
+PaymentGateway <|.. GlobalPayAdapter
+PayFastAdapter "0..*" --> "1" PayFastClient : client
+GlobalPayAdapter "0..*" --> "1" GlobalPayGateway : client
+PaymentReceipt "0..*" --> "1" PaymentGateway : original gateway
+PaymentReceipt "0..*" o--> "1" Money : paid
+@enduml

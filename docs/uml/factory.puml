@@ -1,0 +1,47 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Factory
+package "hotelhub.model" {
+class DoubleRoom <<see package diagram>>
+class Room <<see package diagram>>
+class SingleRoom <<see package diagram>>
+class SuiteRoom <<see package diagram>>
+}
+package "hotelhub.factory" {
+abstract class RoomFactory <<Creator>> {
++ create(number: int, status: RoomStatus): Room
+{abstract} # createRoom(number, status): Room
+}
+class SingleRoomFactory <<ConcreteCreator>> {
+# createRoom(number, status): Room
+}
+class DoubleRoomFactory <<ConcreteCreator>> {
+# createRoom(number, status): Room
+}
+class SuiteRoomFactory <<ConcreteCreator>> {
+# createRoom(number, status): Room
+}
+}
+RoomFactory <|-- SingleRoomFactory
+RoomFactory <|-- DoubleRoomFactory
+RoomFactory <|-- SuiteRoomFactory
+SingleRoomFactory ..> SingleRoom : creates
+DoubleRoomFactory ..> DoubleRoom : creates
+SuiteRoomFactory ..> SuiteRoom : creates
+RoomFactory ..> Room : creates
+@enduml

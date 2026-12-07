@@ -1,0 +1,47 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Pricing Strategies
+
+package "hotelhub.pricing" {
+interface PricingPolicy <<Strategy>> {
++ price(subtotal: BigDecimal, guest: Guest, dates: DateRange): Money
++ name(): String
+}
+class StandardPricingPolicy <<ConcreteStrategy>> {
++ price(subtotal, guest, dates): Money
++ name(): String
+}
+class RamadanPricingPolicy <<ConcreteStrategy>> {
++ price(subtotal, guest, dates): Money
++ name(): String
+}
+interface RefundPolicy <<Strategy>> {
++ refund(booking: Booking, today: LocalDate): Money
+}
+class StandardRefundPolicy <<ConcreteStrategy>> {
++ refund(booking, today): Money
+}
+class GoldRefundPolicy <<ConcreteStrategy>> {
++ refund(booking, today): Money
+}
+}
+PricingPolicy <|.. StandardPricingPolicy
+PricingPolicy <|.. RamadanPricingPolicy
+RefundPolicy <|.. StandardRefundPolicy
+RefundPolicy <|.. GoldRefundPolicy
+@enduml

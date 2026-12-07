@@ -1,0 +1,86 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Ui And Main
+package "hotelhub.service" {
+class BookingService <<see package diagram>>
+}
+package "hotelhub.command" {
+class CommandHistory <<see package diagram>>
+}
+package "hotelhub.report" {
+class ReportService <<see package diagram>>
+}
+package "hotelhub" {
+class Main <<Composition root>> {
+- Main()
+{static} + main(args: String[]): void
+{static} + createApplication(clock, roomFile, config, out): HotelApplication
+}
+class HotelApplication <<Immutable record>> {
+- bookings: BookingService
+- payments: PaymentService
+- housekeeping: HousekeepingService
+- history: CommandHistory
+- reports: ReportService
+- audit: AuditLog
+- email: EmailNotifier
+- sms: SmsNotifier
+- policies: Map<String, PricingPolicy>
++ HotelApplication(bookings, payments, housekeeping, history, reports, audit, email, sms, policies)
+}
+}
+package "hotelhub.ui" {
+class ConsoleMenu <<ui>> {
+- app: HotelApplication
+- scenarios: AcceptanceScenarios
+- input: Scanner
+- out: PrintStream
++ ConsoleMenu(app, scenarios, input, out)
++ run(): void
+- receptionist(): void
+- housekeeping(): void
+- manager(): void
+- createBooking(): void
+- details(booking): void
+- read(prompt): String
+- id(): long
+- yes(prompt): boolean
+}
+class AcceptanceScenarios <<ui>> {
+- fixtures: Function<LocalDate, HotelApplication>
+- out: PrintStream
+- passed: int
+- failed: int
++ AcceptanceScenarios(fixtures, out)
++ run(): boolean
+- pricingAndPayments(): void
+- refunds(): void
+- lifecycleAndUndo(): void
+- check(id, expected, actual): void
+- rejected(operation, type): String
+}
+}
+Main ..> HotelApplication : constructs
+Main ..> ConsoleMenu : constructs
+Main ..> AcceptanceScenarios : injects fixture factory
+ConsoleMenu "0..*" --> "1" HotelApplication : app
+ConsoleMenu "0..*" --> "1" AcceptanceScenarios : runner
+HotelApplication "1" o--> "1" BookingService : bookings
+HotelApplication "1" o--> "1" CommandHistory : history
+HotelApplication "1" o--> "1" ReportService : reports
+@enduml

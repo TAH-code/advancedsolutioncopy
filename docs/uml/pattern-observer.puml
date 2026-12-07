@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+class EventPublisher <<Subject>>
+interface BookingObserver <<Observer>>
+class EmailNotifier
+class SmsNotifier
+class AuditLog
+class HousekeepingService
+EventPublisher o--> BookingObserver
+BookingObserver <|.. EmailNotifier
+BookingObserver <|.. SmsNotifier
+BookingObserver <|.. AuditLog
+BookingObserver <|.. HousekeepingService
+@enduml

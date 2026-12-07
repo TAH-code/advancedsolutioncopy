@@ -1,0 +1,88 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - State
+package "hotelhub.model" {
+class Booking <<see package diagram>>
+}
+package "hotelhub.state" {
+interface BookingState <<State>> {
++ status(): BookingStatus
++ pay(): BookingStatus
++ checkIn(): BookingStatus
++ checkOut(): BookingStatus
++ cancel(): BookingStatus
++ noShow(): BookingStatus
++ blocksDates(): boolean
++ countsForReport(): boolean
+}
+abstract class BaseBookingState <<State defaults>> {
+- reject(action: String): BookingStatus
++ pay(): BookingStatus
++ checkIn(): BookingStatus
++ checkOut(): BookingStatus
++ cancel(): BookingStatus
++ noShow(): BookingStatus
++ blocksDates(): boolean
++ countsForReport(): boolean
+}
+class PendingState <<ConcreteState>> {
++ status(): BookingStatus
++ pay(): BookingStatus
++ cancel(): BookingStatus
++ blocksDates(): boolean
++ countsForReport(): boolean
+}
+class ConfirmedState <<ConcreteState>> {
++ status(): BookingStatus
++ checkIn(): BookingStatus
++ cancel(): BookingStatus
++ noShow(): BookingStatus
++ blocksDates(): boolean
++ countsForReport(): boolean
+}
+class CheckedInState <<ConcreteState>> {
++ status(): BookingStatus
++ checkOut(): BookingStatus
++ blocksDates(): boolean
++ countsForReport(): boolean
+}
+class CheckedOutState <<ConcreteState>> {
++ status(): BookingStatus
++ blocksDates(): boolean
++ countsForReport(): boolean
+}
+class CancelledState <<ConcreteState>> {
++ status(): BookingStatus
++ blocksDates(): boolean
++ countsForReport(): boolean
+}
+class NoShowState <<ConcreteState>> {
++ status(): BookingStatus
++ blocksDates(): boolean
++ countsForReport(): boolean
+}
+}
+BookingState <|.. BaseBookingState
+BaseBookingState <|-- PendingState
+BaseBookingState <|-- ConfirmedState
+BaseBookingState <|-- CheckedInState
+BaseBookingState <|-- CheckedOutState
+BaseBookingState <|-- CancelledState
+BaseBookingState <|-- NoShowState
+Booking "0..*" --> "1" BookingState : current state
+@enduml

@@ -1,0 +1,88 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Command
+package "hotelhub.notification" {
+class AuditLog <<see package diagram>>
+}
+package "hotelhub.service" {
+class BookingService <<see package diagram>>
+}
+package "hotelhub.command" {
+interface Command <<Command>> {
++ execute(): void
++ undo(): void
++ name(): String
+}
+class CommandHistory <<Invoker>> {
+- undo: Deque<Command>
+- redo: Deque<Command>
+- audit: AuditLog
++ CommandHistory(audit)
++ execute(command): void
++ undo(): void
++ redo(): void
++ undoCount(): int
++ redoCount(): int
+}
+class CreateBookingCommand <<ConcreteCommand>> {
+- service: BookingService
+- builder: BookingBuilder
+- booking: Booking
++ CreateBookingCommand(service, builder)
++ execute(): void
++ undo(): void
++ booking(): Booking
++ name(): String
+}
+class CheckInCommand <<ConcreteCommand>> {
+- service: BookingService
+- id: long
++ CheckInCommand(service, id)
++ execute(): void
++ undo(): void
++ name(): String
+}
+class CheckOutCommand <<ConcreteCommand>> {
+- service: BookingService
+- id: long
++ CheckOutCommand(service, id)
++ execute(): void
++ undo(): void
++ name(): String
+}
+class CancelBookingCommand <<ConcreteCommand>> {
+- service: BookingService
+- id: long
+- previous: BookingStatus
++ CancelBookingCommand(service, id)
++ execute(): void
++ undo(): void
++ name(): String
+}
+}
+Command <|.. CreateBookingCommand
+Command <|.. CheckInCommand
+Command <|.. CheckOutCommand
+Command <|.. CancelBookingCommand
+CommandHistory "1" o--> "0..*" Command : undo / redo stacks
+CreateBookingCommand "0..*" --> "1" BookingService : receiver
+CheckInCommand "0..*" --> "1" BookingService : receiver
+CheckOutCommand "0..*" --> "1" BookingService : receiver
+CancelBookingCommand "0..*" --> "1" BookingService : receiver
+CommandHistory "0..*" --> "1" AuditLog : records actions
+@enduml

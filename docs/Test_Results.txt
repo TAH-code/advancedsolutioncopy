@@ -1,0 +1,127 @@
+
+HotelHub - Appendix A (fixed dates in 2026; isolated hotel data)
+PASS P1 | expected: 174.00 | actual: 174.00
+PASS P2 | expected: 231.42 | actual: 231.42
+PASS P3 | expected: 1702.56 | actual: 1702.56
+PASS P4 | expected: 266.22 | actual: 266.22
+PASS P5 | expected: 231.42 | actual: 231.42
+[PayFast] charged 17400 cents USD
+PASS Y1 | expected: CONFIRMED | actual: CONFIRMED
+  Message: GlobalPay declined: DECLINED: over limit (limit 3000.00 USD).
+PASS Y2 | expected: 3784.50 | Rejected | PENDING | actual: 3784.50 | Rejected | PENDING
+[PayFast] charged 378450 cents USD
+PASS Y3 | expected: CONFIRMED | actual: CONFIRMED
+[PayFast] charged 17400 cents USD
+[PayFast] refunded 17400 cents
+PASS R1 | expected: 174.00 | CANCELLED | actual: 174.00 | CANCELLED
+[PayFast] charged 17400 cents USD
+[PayFast] refunded 8700 cents
+PASS R2 | expected: 87.00 | CANCELLED | actual: 87.00 | CANCELLED
+[PayFast] charged 17400 cents USD
+PASS R3 | expected: 0.00 | CANCELLED | actual: 0.00 | CANCELLED
+[PayFast] charged 170256 cents USD
+[PayFast] refunded 170256 cents
+PASS R4 | expected: 1702.56 | CANCELLED | actual: 1702.56 | CANCELLED
+PASS R5 | expected: CANCELLED | 0.00 | unpaid | actual: CANCELLED | 0.00 | unpaid
+  Message: Room 201 is not available for these dates.
+PASS L1 | expected: Rejected | actual: Rejected
+PASS L2 | expected: PENDING | actual: PENDING
+  Message: Room 302 is under maintenance.
+PASS L3 | expected: Rejected | actual: Rejected
+  Message: Cannot check in a PENDING booking.
+PASS L4 | expected: Rejected | actual: Rejected
+[PayFast] charged 17400 cents USD
+PASS L5 | expected: CHECKED_OUT | DIRTY | task true | email 4 | audited true | actual: CHECKED_OUT | DIRTY | task true | email 4 | audited true
+PASS U1 | expected: CHECKED_IN | OCCUPIED | tasks 0 | actual: CHECKED_IN | OCCUPIED | tasks 0
+PASS U2 | expected: CHECKED_OUT | DIRTY | task true | actual: CHECKED_OUT | DIRTY | task true
+PASS L6 | expected: AVAILABLE | completed true | actual: AVAILABLE | completed true
+[PayFast] charged 17400 cents USD
+PASS L7 | expected: email true | SMS 0 | actual: email true | SMS 0
+  Message: Invalid email: ahmad.mail.com
+PASS L8 | expected: Rejected | actual: Rejected
+[PayFast] charged 17400 cents USD
+[PayFast] refunded 17400 cents
+  Message: Cannot undo cancellation: the refund has already been paid.
+PASS U3 | expected: Rejected | CANCELLED | 174.00 | actual: Rejected | CANCELLED | 174.00
+Acceptance result: 24 passed, 0 failed.
+PASS invalid email
+PASS blank guest name
+PASS same-day dates
+PASS reversed dates
+PASS builder required fields
+PASS builder missing dates
+PASS no intermediate rounding
+PASS decorators combine in either order
+PASS Ramadan replaces all standard discounts
+PASS existing price is immutable after policy switch
+PASS HALF_UP money rounding
+PASS extras collection is unmodifiable
+PASS pending cannot check in
+PASS pending cannot check out
+PASS pending cannot be no-show
+[PayFast] charged 17400 cents USD
+PASS cannot pay twice
+PASS cannot check in early
+PASS cannot mark no-show early
+[PayFast] charged 11600 cents USD
+PASS cannot check in late
+PASS no-show keeps payment and gives no refund
+PASS no-show releases reservation dates
+[PayFast] charged 17400 cents USD
+PASS checked-in cancellation is invalid
+PASS cannot check out twice
+PASS adjacent reservation is allowed on dirty room
+[PayFast] charged 17400 cents USD
+PASS dirty room prevents check-in
+PASS cleaned room permits check-in
+PASS cannot clean occupied room
+[PayFast] charged 17400 cents USD
+[PayFast] refunded 8700 cents
+PASS exactly two days gives 50 percent
+PASS cannot cancel twice
+PASS cancelled booking cannot be paid
+[PayFast] charged 17400 cents USD
+[PayFast] refunded 17400 cents
+PASS exactly seven days gives full refund
+[PayFast] charged 17400 cents USD
+PASS multi-level undo restores CONFIRMED and AVAILABLE
+PASS multi-level undo removes housekeeping task
+PASS multi-level redo restores check-out and task
+PASS undo after cleaning is refused
+PASS refused undo preserves stacks
+PASS multi-level create undo removes reservations
+PASS redo keeps original IDs and frozen prices
+PASS undo cancel followed by undo create works
+PASS new command clears redo
+[PayFast] charged 17400 cents USD
+PASS zero-refund cancellation can be undone
+PASS cannot undo paid creation
+PASS undo cancel cannot cause a date overlap
+PASS audit includes undo redo and refusals
+[PayFast] charged 23200 cents USD
+PASS occupancy clips nights at month boundaries
+PASS denominator includes all eight rooms
+PASS revenue belongs to check-in month
+PASS pending excluded from report
+[PayFast] refunded 23200 cents
+PASS literal specified revenue formula subtracts refunds
+PASS text report is exported
+PASS booking collection is unmodifiable
+PASS room collection is unmodifiable
+PASS missing booking has meaningful error
+PASS unknown provider rejected
+[GlobalPay] BOOKING-1: charged 174.00 USD
+[GlobalPay] refunded 174.00 for GP-856077703562583
+PASS refund uses original provider after switch
+[PayFast] charged 500000 cents USD
+PASS PayFast accepts exact limit
+PASS PayFast rejects one cent over
+[GlobalPay] limit: charged 3000.00 USD
+PASS GlobalPay accepts exact limit
+PASS GlobalPay rejects one cent over
+PASS SDK exception is translated
+PASS new room type needs no loader change
+PASS loader rejects duplicate room number
+PASS invalid room file does not partially load
+PASS unknown room type has clear error
+Regression result: 64 passed, 0 failed.

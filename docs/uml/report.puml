@@ -1,0 +1,47 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Report
+package "hotelhub.repository" {
+interface BookingRepository <<see package diagram>>
+interface RoomRepository <<see package diagram>>
+}
+package "hotelhub.report" {
+class MonthlyReport <<Immutable record>> {
+- month: YearMonth
+- bookedNights: long
+- possibleNights: long
+- occupancyPercent: BigDecimal
+- grossRevenue: Money
+- refunds: Money
+- netRevenue: Money
++ MonthlyReport(month, bookedNights, possibleNights, occupancyPercent, grossRevenue, refunds, netRevenue)
++ text(): String
+}
+class ReportService {
+- bookings: BookingRepository
+- rooms: RoomRepository
+- out: PrintStream
++ ReportService(bookings, rooms, out)
++ generate(month: YearMonth): MonthlyReport
++ printAndExport(month, path): void
+}
+}
+ReportService "0..*" --> "1" BookingRepository : bookings
+ReportService "0..*" --> "1" RoomRepository : rooms
+ReportService ..> MonthlyReport : creates
+@enduml

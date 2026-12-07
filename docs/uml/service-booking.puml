@@ -1,0 +1,84 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Service Booking
+package "hotelhub.model" {
+class BookingBuilder <<see package diagram>>
+}
+package "hotelhub.repository" {
+interface BookingRepository <<see package diagram>>
+interface RoomRepository <<see package diagram>>
+}
+package "hotelhub.state" {
+interface BookingState <<see package diagram>>
+}
+package "hotelhub.notification" {
+class EventPublisher <<see package diagram>>
+}
+package "hotelhub.service" {
+class HousekeepingService <<see package diagram>>
+class PaymentService <<see package diagram>>
+}
+package "hotelhub.pricing" {
+interface PricingPolicy <<see package diagram>>
+interface RefundPolicy <<see package diagram>>
+}
+package "hotelhub.service" {
+class BookingService <<Receiver / Context>> {
+- bookings: BookingRepository
+- rooms: RoomRepository
+- payments: PaymentService
+- states: Map<BookingStatus, BookingState>
+- refunds: Map<Membership, RefundPolicy>
+- events: EventPublisher
+- housekeeping: HousekeepingService
+- clock: Clock
+- pricing: PricingPolicy
++ BookingService(bookings, rooms, payments, states, refunds, events, housekeeping, clock, pricing)
++ today(): LocalDate
++ usePricing(policy): void
++ create(builder: BookingBuilder): Booking
++ pay(id): void
++ checkIn(id): void
++ checkOut(id): void
++ cancel(id): void
++ noShow(id): void
++ undoCreate(id): void
++ restoreCreated(booking): void
++ undoCheckIn(id): void
++ undoCheckOut(id): void
++ undoCancel(id, previous): void
++ find(id): Booking
++ all(): List<Booking>
++ rooms(): List<Room>
++ room(number): Room
+- ensureAvailable(candidate): void
+- move(booking, next, action): void
+- requireUndoState(booking, expected): void
+}
+}
+BookingService "0..*" --> "1" BookingRepository : bookings
+BookingService "0..*" --> "1" RoomRepository : rooms
+BookingService "0..*" --> "1" PaymentService : payments
+BookingService "1" --> "6" BookingState : states
+BookingService "0..*" --> "1" PricingPolicy : active pricing
+BookingService "1" --> "2" RefundPolicy : membership mapping
+BookingService "0..*" --> "1" EventPublisher : events
+BookingService "0..*" --> "1" HousekeepingService : undo guard
+BookingService ..> BookingBuilder : builds
+@enduml

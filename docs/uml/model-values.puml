@@ -1,0 +1,62 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+
+title HotelHub - Model Values
+
+package "hotelhub.model" {
+class Money <<Value Object>> {
+- amount: BigDecimal
++ Money(amount: BigDecimal)
++ of(amount: String): Money
++ amount(): BigDecimal
++ add(other: Money): Money
++ subtract(other: Money): Money
++ isPositive(): boolean
++ equals(other: Object): boolean
+}
+class Email <<Immutable record>> {
+- value: String
++ Email(value: String)
++ value(): String
+}
+class DateRange <<Immutable record>> {
+- checkIn: LocalDate
+- checkOut: LocalDate
++ DateRange(checkIn, checkOut)
++ nights(): long
++ overlaps(other: DateRange): boolean
++ nightsIn(start, end): long
+}
+class Guest <<Immutable record>> {
+- name: String
+- email: Email
+- phone: String
+- membership: Membership
++ Guest(name, email, phone, membership)
++ hasPhone(): boolean
+}
+enum Membership {
+REGULAR
+SILVER
+GOLD
+- multiplier: BigDecimal
++ multiplier(): BigDecimal
+}
+}
+Guest "0..*" o--> "1" Email : email
+Guest "0..*" --> "1" Membership : membership
+@enduml

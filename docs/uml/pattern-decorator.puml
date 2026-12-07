@@ -1,0 +1,29 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam classBackgroundColor #FAFCFE
+skinparam classBorderColor #45647F
+skinparam ArrowColor #45647F
+skinparam packageBackgroundColor #F2F6FA
+hide empty members
+interface PriceCalculator <<Component>>
+class BasePriceCalculator <<ConcreteComponent>>
+abstract class ExtraDecorator <<Decorator>>
+class ExtraBed
+class AirportPickup
+class LateCheckout
+PriceCalculator <|.. BasePriceCalculator
+PriceCalculator <|.. ExtraDecorator
+ExtraDecorator o--> PriceCalculator : wrapped
+ExtraDecorator <|-- ExtraBed
+ExtraDecorator <|-- AirportPickup
+ExtraDecorator <|-- LateCheckout
+@enduml

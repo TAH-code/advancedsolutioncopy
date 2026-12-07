@@ -1,0 +1,7 @@
+/build/
+/target/
+/reports/
+*.class
+.DS_Store
+.idea/
+.vscode/
