@@ -1,5 +1,7 @@
 # HotelHub
 
+Repository: [TAH-code/advancedsolutioncopy](https://github.com/TAH-code/advancedsolutioncopy)
+
 Advanced Software Engineering - Java console project for the supplied HotelHub assignment.
 
 This is an **AI-assisted implementation and study baseline**. The team should understand, review and adapt it before submission. The design PDF includes an honest AI usage draft. It does not claim that three students authored this code or completed the instructor checkpoint.
@@ -103,4 +105,4 @@ The two `com.thirdparty` sources and `rooms.txt` are unchanged copies from the s
 
 Part D cannot be completed until the instructor supplies the day-five change request. `docs/Change_Impact_Report.md` is a clearly marked template, not a fictional implementation report.
 
-The local repository contains one clearly labelled AI-assisted baseline commit and a `v1.0` tag. There is no hosted repository or fabricated student/team Git history in this package. Each member must do real work on a feature branch, open a PR and get another member's review. See `docs/Team_Plan.md` for the suggested division, review rotation, seven-day plan and Git commands. Review the baseline and its existing `v1.0` tag before implementing the actual change; create `v1.1` only after that change is completed and reviewed. Fill in actual names and contributions only after that work has happened.
+The local repository contains one clearly labelled AI-assisted baseline commit and a `v1.0` tag. The project is hosted in the repository linked above. Its history does not claim completed student contributions or team reviews. Each member must do real work on a feature branch, open a PR and get another member's review. See `docs/Team_Plan.md` for the suggested division, review rotation, seven-day plan and Git commands. Review the baseline and its existing `v1.0` tag before implementing the actual change; create `v1.1` only after that change is completed and reviewed. Fill in actual names and contributions only after that work has happened.

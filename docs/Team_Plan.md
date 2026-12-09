@@ -33,10 +33,9 @@ The day-five row is contingent on the instructor supplying the change request. D
 
 ## Git workflow
 
-The delivered local repository has one commit attributed to Codex (AI-assisted baseline), plus tag `v1.0`. This does not establish student contributions or a completed team review. Review and understand the baseline together. Connect it to the team's own empty remote repository; do not manufacture separate student commits for already-generated work.
+The delivered local repository has one commit attributed to Codex (AI-assisted baseline), plus tag `v1.0`. This does not establish student contributions or a completed team review. Review and understand the baseline together. The project is now connected to https://github.com/TAH-code/advancedsolutioncopy. Do not manufacture separate student commits for already-generated work.
 
 ```sh
-git remote add origin <your-empty-repository-url>
 git push -u origin main
 git push origin v1.0
 ```
